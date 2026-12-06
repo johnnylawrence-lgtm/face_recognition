@@ -1,4 +1,5 @@
 "use strict";
+const API_BASE_URL = "https://face-recognition-w661.onrender.com";
 
 /* ------------------------------------------------------------------ */
 /* Elements & state                                                    */
@@ -238,7 +239,8 @@ function showCameraError(message) {
 async function requestJson(url, options = {}) {
   let response;
   try {
-    response = await fetch(url, { cache: "no-store", ...options });
+    const apiUrl = `${API_BASE_URL}${url}`;
+    response = await fetch(apiUrl, { cache: "no-store", ...options });
   } catch {
     throw new ApiError(
       0,
