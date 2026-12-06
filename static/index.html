@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2ff">
+  <meta name="description" content="Kamera orqali yuzni tekshirish ilovasi.">
+  <title>FaceCheck — Yuzni tekshirish</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand" aria-label="FaceCheck">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+          <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-name">FaceCheck</p>
+        <p class="brand-sub">Xavfsiz kirish</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- ================= HOME ================= -->
+      <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-visual" aria-hidden="true">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <span class="ring ring-3"></span>
+            <div class="hero-face">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12c-5 3-8 10-8 20s3 17 8 20c5 3 19 3 24 0 5-3 8-10 8-20s-3-17-8-20c-5-3-19-3-24 0Z"/>
+                <path d="M25 28h.01M39 28h.01M25 39c4 3 10 3 14 0"/>
+              </svg>
+            </div>
+            <span class="hero-dot dot-1"></span>
+            <span class="hero-dot dot-2"></span>
+            <span class="hero-dot dot-3"></span>
+          </div>
+
+          <p class="eyebrow">Biometrik kirish</p>
+          <h1 id="home-title">Yuzingiz bilan <br><span>ishonchli</span> kiring</h1>
+          <p class="lede">Kamerani yoqing, rasmga oling va yuzingiz bazadagi ma'lumot bilan mos kelishini tekshiring.</p>
+        </div>
+
+        <div id="system-status" class="status-banner" role="status" aria-live="polite" hidden>
+          <span id="status-icon" class="status-icon" aria-hidden="true"></span>
+          <div class="status-copy">
+            <strong id="status-title"></strong>
+            <p id="status-text"></p>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary btn-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="12" r="3.5"/>
+          </svg>
+          Login tekshirish
+        </button>
+
+        <ol class="steps" aria-label="Tekshirish bosqichlari">
+          <li><span>1</span>Kamera</li>
+          <li><span>2</span>Tekshirish</li>
+          <li><span>3</span>Natija</li>
+        </ol>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="10" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+          Rasm faqat yuzni tekshirish uchun xavfsiz serverga yuboriladi.
+        </p>
+      </section>
+
+      <!-- ================= CAMERA ================= -->
+      <section id="screen-camera" class="screen screen-camera" aria-labelledby="camera-title" hidden>
+        <div class="screen-head">
+          <button id="camera-back-btn" class="icon-btn" type="button" aria-label="Bosh ekranga qaytish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <div>
+            <p class="eyebrow">2-qadam</p>
+            <h2 id="camera-title">Yuzni ramkaga joylashtiring</h2>
+          </div>
+          <span id="live-pill" class="live-pill"><span class="live-dot"></span>Kamera</span>
+        </div>
+
+        <div id="camera-frame" class="camera-frame">
+          <video id="camera-video" autoplay playsinline muted aria-label="Kamera tasviri"></video>
+          <img id="capture-preview" class="capture-preview" alt="Olingan rasm" hidden>
+          <div id="camera-placeholder" class="camera-placeholder">
+            <span class="spinner spinner-light"></span>
+            <p>Kamera ochilmoqda...</p>
+          </div>
+          <div class="face-guide" aria-hidden="true"></div>
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <div id="capture-loading" class="capture-loading" hidden role="status" aria-live="polite">
+            <span class="spinner"></span>
+            <p id="loading-text">Rasm yuklanmoqda...</p>
+            <span class="loading-sub">Iltimos, kuting</span>
+          </div>
+        </div>
+
+        <div id="camera-error" class="inline-error" role="alert" hidden>
+          <div class="inline-error-copy">
+            <strong>Kamerani ochib bo'lmadi</strong>
+            <p id="camera-error-text"></p>
+          </div>
+          <div class="inline-error-actions">
+            <button id="camera-retry-btn" class="btn btn-secondary btn-sm" type="button">Qayta urinish</button>
+            <button id="camera-cancel-btn" class="btn btn-ghost btn-sm" type="button">Bosh ekranga qaytish</button>
+          </div>
+        </div>
+
+        <p id="camera-hint" class="hint">Yaxshi yoritilgan joyda, kameraga to'g'ri qarang.</p>
+
+        <button id="capture-btn" class="btn btn-primary btn-lg" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="12" r="3.5"/>
+          </svg>
+          Rasmga olish
+        </button>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section id="screen-result" class="screen screen-result" aria-labelledby="result-title" hidden>
+        <div id="result-card" class="result-card" role="status" aria-live="polite">
+          <div id="result-icon" class="result-icon" aria-hidden="true"></div>
+          <p class="eyebrow" id="result-eyebrow">Tekshirish natijasi</p>
+          <h2 id="result-title">Mos tushdi</h2>
+          <p id="result-message" class="result-message"></p>
+
+          <div id="result-preview-wrap" class="result-preview" hidden>
+            <img id="result-preview" alt="Tekshirilgan rasm">
+          </div>
+
+          <p id="result-score" class="result-score" hidden></p>
+        </div>
+
+        <div class="result-actions">
+          <button id="retry-btn" class="btn btn-primary btn-lg" type="button">Qayta tekshirish</button>
+          <button id="home-btn" class="btn btn-secondary btn-lg" type="button">Bosh ekranga qaytish</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>FaceCheck</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span>OpenCV + FastAPI</span>
+    </footer>
+  </div>
+
+  <canvas id="capture-canvas" hidden></canvas>
+  <script src="/static/app.js?v=1" defer></script>
+</body>
+</html>
