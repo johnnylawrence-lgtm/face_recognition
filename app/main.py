@@ -224,4 +224,3 @@ def verify_face(payload: VerifyRequest) -> VerifyResponse:
         outcome.threshold,
     )
     return VerifyResponse(**outcome.as_dict())
-
